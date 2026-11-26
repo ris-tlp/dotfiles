@@ -13,9 +13,14 @@ size = 12.5
 decorations = "None"
 dynamic_padding = true
 padding = { x = 5, y = 5 }
-opacity = 0.85
+opacity = 0.55
 blur = true
 
 
 [cursor]
 style = { shape = "Underline" }
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"

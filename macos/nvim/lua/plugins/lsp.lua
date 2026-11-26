@@ -4,17 +4,31 @@ return {
     opts = {
       inlay_hints = { enabled = true },
       servers = {
+        gopls = {
+          -- Cap the Go runtime heap for the gopls process so indexing a large
+          -- codebase can't exhaust RAM and freeze the machine. GOMEMLIMIT is a
+          -- soft limit: it makes the GC run harder instead of growing unbounded.
+          -- 8 GiB machine -> 3 GiB ceiling. Lower to "2GiB" if it still struggles.
+          cmd_env = {
+            GOMEMLIMIT = "3GiB",
+            GOGC = "50", -- collect more often -> lower peak memory (costs some CPU)
+          },
+          settings = {
+            gopls = {
+              -- Skip large/irrelevant subtrees so gopls loads fewer packages.
+              directoryFilters = { "-vendor", "-**/testdata" },
+            },
+          },
+        },
         pyright = {
           settings = {
             pyright = {
-              -- delegate isort to ruff
-              disableOrganizeImports = true,
+              disableOrganizeImports = true, -- disable pyright import sorting
             },
             python = {
-              -- deletgate linting to ruff, disable type checks
               analysis = {
-                typeCheckingMode = "off",
-                ignore = { "*" },
+                typeCheckingMode = "off", -- disable type checking
+                ignore = { "*" }, -- disable all diagnostics
               },
             },
           },
@@ -26,6 +40,7 @@ return {
     "linux-cultist/venv-selector.nvim",
     dependencies = { "neovim/nvim-lspconfig", "nvim-telescope/telescope.nvim", "mfussenegger/nvim-dap-python" },
     opts = {
+      stay_on_this_version = true,
       auto_refresh = true,
     },
     event = "VeryLazy", -- Optional: needed only if you want to type `:VenvSelect` without a keymapping

@@ -21,3 +21,4 @@ map i recolor
 map g goto top
 map bar toggle_statusbar
 
+set recolor-lightcolor "rgba(36, 40, 59, 0.1)"

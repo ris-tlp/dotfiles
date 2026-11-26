@@ -1,11 +1,12 @@
 # Scripting Addition 
-yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
-sudo yabai --load-sa
+# macOS 27: SA unsupported, re-enable when yabai is fixed
+# yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
+# sudo yabai --load-sa
 
 # Borders using JankyBorders 
 borders active_color=0xff966fd6 inactive_color=0xff555555 width=5.0 &
 
-yabai -m config external_bar               all:55:0
+yabai -m config external_bar               all:5:5
 yabai -m config window_border              off
 yabai -m config window_placement           second_child
 yabai -m config window_topmost             off

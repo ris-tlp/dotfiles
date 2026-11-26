@@ -4,6 +4,7 @@ background-opacity = 0.8
 background-blur = true
 background-blur-radius = 20
 macos-titlebar-style = hidden
+unfocused-split-opacity = 1
 
 # Font
 font-family = JetBrains Mono
@@ -23,3 +24,9 @@ confirm-close-surface = false
 # Mouse & Clipboard
 copy-on-select = true
 mouse-hide-while-typing = true
+
+
+keybind = cmd+shift+left=resize_split:left,25
+keybind = cmd+shift+right=resize_split:right,25
+keybind = cmd+shift+up=resize_split:up,25
+keybind = cmd+shift+down=resize_split:down,25
